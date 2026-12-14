@@ -33,6 +33,10 @@ function mo_media_restrict_page_ui() {
 				<img src="<?php echo esc_url( plugins_url( 'images/logo.png', dirname( __FILE__ ) ) ); ?>" alt="<?php esc_attr_e( 'miniOrange', 'prevent-file-access' ); ?>" class="mo_media_plugin_header_logo">
 				<h1 class="mo_media_plugin_header_title"><span class="mo_media_brand_orange">miniOrange</span> Prevent Files / Folders Access</h1>
 			</div>
+			<a href="https://plugins.miniorange.com/wordpress-media-restriction#pricing" target="_blank" rel="noopener" class="mo_media_plugin_premium_plans_btn">
+				<svg class="mo_media_plugin_premium_plans_icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#ffc107" d="M2 7l5 4 5-7 5 7 5-4-2 11H4L2 7z"/><rect fill="#ffc107" x="4" y="19" width="16" height="2" rx="1"/></svg>
+				<?php esc_html_e( 'Premium Plans', 'prevent-file-access' ); ?>
+			</a>
 		</div>
 
 				<?php
@@ -74,28 +78,45 @@ function mo_media_restrict_page_ui() {
 		<?php if ( ! ( isset( $_REQUEST['tab'] ) && 'licensingtab' === sanitize_text_field( wp_unslash( $_REQUEST['tab'] ) ) ) ) { //phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Ignoring nonce verification because we are fetching data from URL and not on form submission. ?>
 			<div class="col-md-3" style="padding:0px;">
 				<div class="rightbar-sec" style="margin: 1em 2.5em 1em 0em">
-				<div class="premium-block mo_media_restriction_premium_block" style="text-align: center; color: white;">
-					<p style="font-weight: bold;font-size: 18px;letter-spacing: 1px;margin-top: 25px;margin-bottom: 18px;">Unlock More<br>Security Features</p>
-					<p><span><b>✓</b></span>&nbsp;&nbsp;Role-based restriction</p>
-					<p><span><b>✓</b></span>&nbsp;&nbsp;File &amp; folder restriction</p>
-					<p class="">Starting at <span class="" style="font-weight: bold;font-size: 25px;">$149*</span></p>
-					<p class=""><a href="https://plugins.miniorange.com/wordpress-media-restriction#pricing" target="_blank" rel="noopener"><button type="button" style="width:auto;padding: 5px 10px;border-radius:4px;background: #ffffff;border: navajowhite;color: #7C7C7C;" class="">Go Premium Now</button></a></p>
+	<div class="mo_media_restriction_sidebar_contact_card">
+		<div class="mo_media_restriction_sidebar_contact_header">
+			<span class="dashicons dashicons-email-alt"></span>
+			<span>Contact Us</span>
+		</div>
+		<div class="mo_media_restriction_sidebar_contact_body">
+			<p class="mo_media_restriction_sidebar_contact_text">Need help or a custom feature? Send us your query and we will get back to you shortly.</p>
+			<form action="" method="POST">
+				<?php wp_nonce_field( 'mo_media_restriction_contact_us_form', 'mo_media_restriction_contact_us_field' ); ?>
+				<input type="hidden" name="option" value="mo_media_restriction_contact_us">
+				<div class="form-group">
+					<input type="email" class="form-control" name="mo_media_restriction_contact_us_email" id="mo_media_restriction_sidebar_contact_email" placeholder="Enter email here" value="<?php echo esc_attr( get_option( 'mo_media_restriction_admin_email' ) ? get_option( 'mo_media_restriction_admin_email' ) : wp_get_current_user()->user_email ); ?>" required>
 				</div>
-			<br>
+				<div class="form-group">
+					<input type="tel" class="form-control" name="mo_media_restriction_contact_us_phone" id="mo_media_restriction_sidebar_contact_phone" pattern="[\+]\d{11,14}|[\+]\d{1,4}[\s]\d{9,10}" placeholder="Enter phone here">
+				</div>
+				<div class="form-group">
+					<textarea class="form-control" name="mo_media_restriction_contact_us_query" id="mo_media_restriction_sidebar_contact_query" rows="4" placeholder="Enter query here" onkeypress="mo_media_restriction_contact_us_valid_query(this)" onkeyup="mo_media_restriction_contact_us_valid_query(this)" onblur="mo_media_restriction_contact_us_valid_query(this)" required></textarea>
+				</div>
+				<input type="submit" class="mo_media_restriction-button mo_media_restriction_sidebar_contact_submit" value="Submit">
+			</form>
+			<p class="mo_media_restriction_sidebar_contact_mail">Or email us at <a href="mailto:oauthsupport@xecurify.com">oauthsupport@xecurify.com</a></p>
+		</div>
+	</div>
+	<br>
 	<div class="mo_media_restriction_security_card">
-		<div class="inner-block"> 
+		<div class="inner-block">
 			<img src="<?php echo esc_url( plugins_url( 'images/miniorange_logo.png', dirname( __FILE__ ) ) ); ?>" alt="miniOrange" style="width: 30px; height: 30px;">
-			<p class="mo_media_restriction_reverse_proxy_card" >Reverse Proxy</p>
+			<p class="mo_media_restriction_addon_card_title">Page and Post Restriction</p>
 			<p style="color: #838383;">miniOrange</p>
 			<hr style="margin-top: 10px; margin-bottom: 15px;">
-		<p class="" style="line-height: 22px;color: #515151;">Reverse Proxy improves site performance and protects your websites against web vulnerabilities, which provides advanced security solutions such as IP restriction, Media Restriction, URL Rewriting, Rate Limiting and many more</p>
+		<p class="" style="line-height: 22px;color: #515151;">Control who can view your WordPress pages and posts. Restrict content by user role or logged-in/out status, show a custom message or redirect unauthorized users, and create custom roles with specific capabilities.</p>
 		<i class="dashicons dashicons-star-filled str-rating-saml"></i>
 		<i class="dashicons dashicons-star-filled str-rating-saml"></i>
 		<i class="dashicons dashicons-star-filled str-rating-saml"></i>
 		<i class="dashicons dashicons-star-filled str-rating-saml"></i>
 		<i class="dashicons dashicons-star-half str-rating-saml"></i>
 		<br><br>
-		<p class=""><a href="https://wordpress.org/plugins/reverse-proxy/" target="_blank"><button type="button"class="mo_media_restriction-button">Go Premium Now</button></a></p>
+		<p class=""><a href="https://wordpress.org/plugins/page-and-post-restriction/" target="_blank" rel="noopener"><button type="button" class="mo_media_restriction-button">Download Now</button></a></p>
 		</div>
 	</div>
 <?php } ?>
@@ -579,7 +600,7 @@ function mo_media_restrict_file_restriction() {
 	<div class="mo_media_restriction_card_body">
 	<div class="row">
 	<div class="col-md-12">
-	<p style="color: #666666;font-size: 12px;" class="mo_media_restriction_notice_background">This functionality operates at the server level, thus if the Apache server rules don't work or your server is a nginx server, which requires the use of nginx configuration rules, or if you face any issues, please email us at info@xecurify.com or oauthsupport@xecurify.com. We would recommend that you please ensure your PHP server and rules will work on your server before purchasing it, or else contact us and we will help you to set up the plugin according to your requirements on your site.</b></i></p>
+	<p style="color: #666666;font-size: 12px;" class="mo_media_restriction_notice_background">This functionality operates at the server level, thus if the Apache server rules don't work or your server is a nginx server, which requires the use of nginx configuration rules, or if you face any issues, please email us at oauthsupport@xecurify.com . We would recommend that you please ensure your PHP server and rules will work on your server before purchasing it, or else contact us and we will help you to set up the plugin according to your requirements on your site.</b></i></p>
 	</div>
 	</div>
 	<br>

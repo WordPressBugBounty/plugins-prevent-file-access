@@ -3,9 +3,9 @@ Contributors: cyberlord92
 Donate link: https://miniorange.com
 Tags: protect uploads, secure-files, content-restriction, protect-folders, media restriction
 Requires at least: 4.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 2.7.1
+Stable tag: 2.7.2
 License: Expat
 License URI: https://plugins.miniorange.com/mit-license
 
@@ -132,10 +132,10 @@ The premium plan offers a range of advanced features, including WordPress Custom
 
 
 = Can I customize the plugin according to my needs? =
-Please email us at info@xecurify.com or <a href="http://miniorange.com/contact" target="_blank">Contact us</a>. You can also submit your query from the plugin's configuration page.
+Please email us at oauthsupport@xecurify.com or <a href="http://miniorange.com/contact" target="_blank">Contact us</a>. You can also submit your query from the plugin's configuration page.
 
 = Do you provide customer support? =
-Yes, we at miniOrange provide high-quality customer support. Please email us at info@xecurify.com or <a href="http://miniorange.com/contact" target="_blank">Contact us</a>. You can also submit your query from the plugin's configuration page<a href="https://patchstack.com/database/vdp/76938dc7-e6ba-46ae-b368-855d56d83b8e" target="_blank">.</a>
+Yes, we at miniOrange provide high-quality customer support. Please email us at oauthsupport@xecurify.com or <a href="http://miniorange.com/contact" target="_blank">Contact us</a>. You can also submit your query from the plugin's configuration page<a href="https://patchstack.com/database/vdp/76938dc7-e6ba-46ae-b368-855d56d83b8e" target="_blank">.</a>
 
 == Screenshots ==
 
@@ -147,6 +147,10 @@ Yes, we at miniOrange provide high-quality customer support. Please email us at 
 6. Contact us or support
 
 == Changelog ==
+
+= 2.7.2 =
+* Compatibility with WP 7.2
+* UI improvements
 
 = 2.7.1 =
 * Fixed the fatal error that occurred while deleting the plugin
@@ -265,6 +269,10 @@ Yes, we at miniOrange provide high-quality customer support. Please email us at 
 * Initial release
 
 == Upgrade Notice ==
+
+= 2.7.2 =
+* Compatibility with WP 7.2
+* UI improvements
 
 = 2.7.1 =
 * Fixed the fatal error that occurred while deleting the plugin
